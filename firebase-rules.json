@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "leaderboards": {
+      "$game": {
+        "$uid": {
+          ".read": true,
+          ".write": "auth !== null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name','score','uid','timestamp'])",
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 50"
+          }
+        }
+      }
+    },
+    "status": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth !== null && auth.uid === $uid"
+      }
+    },
+    "active": {
+      "$game": {
+        "$uid": {
+          ".read": true,
+          ".write": "auth !== null && auth.uid === $uid"
+        }
+      }
+    },
+    "stats": {
+      ".read": true,
+      "totalPlays": {
+        ".write": "auth !== null"
+      }
+    }
+  }
+}

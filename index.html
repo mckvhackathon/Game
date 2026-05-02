@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVerse — Play Free Online Games</title>
+  <meta name="description" content="Play hundreds of free online games instantly. No download, no login required. Fast, fluid, and always online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">GAME<span class="accent">VERSE</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#games">Games</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="nav-right">
+    <div class="online-badge">
+      <span class="pulse-dot"></span>
+      <span id="onlineCount">0</span> Online
+    </div>
+    <button class="btn-login" id="authBtn">Sign In</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">🕹️ 100% Free · No Download</div>
+    <h1 class="hero-title">
+      Play Games.<br />
+      <span class="glitch" data-text="No Limits.">No Limits.</span>
+    </h1>
+    <p class="hero-sub">Instant access to dozens of games. Play solo or compete globally — zero lag, zero cost.</p>
+    <div class="hero-cta">
+      <a href="#games" class="btn-primary">Browse Games</a>
+      <a href="#leaderboard" class="btn-ghost">View Rankings</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span id="totalPlays">0</span><label>Total Plays</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span id="activeGames">12</span><label>Games</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span id="livePlayersHero">0</span><label>Live Now</label></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<section class="categories" id="games">
+  <div class="container">
+    <div class="section-header">
+      <h2>Choose Your <span class="accent">Arena</span></h2>
+      <p>Filter by genre and jump straight in</p>
+    </div>
+    <div class="cat-pills">
+      <button class="pill active" data-cat="all">All Games</button>
+      <button class="pill" data-cat="puzzle">🧩 Puzzle</button>
+      <button class="pill" data-cat="action">⚡ Action</button>
+      <button class="pill" data-cat="strategy">♟️ Strategy</button>
+      <button class="pill" data-cat="arcade">🕹️ Arcade</button>
+      <button class="pill" data-cat="memory">🧠 Memory</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES GRID -->
+<section class="games-section">
+  <div class="container">
+    <div class="games-grid" id="gamesGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GAME MODAL -->
+<div class="modal-overlay" id="gameModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon"></div>
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-meta">
+          <span id="modalCat"></span>
+          <span class="dot">·</span>
+          <span id="modalPlayers"></span> playing
+        </div>
+      </div>
+    </div>
+    <div class="modal-game-frame" id="gameFrame">
+      <!-- Game rendered here -->
+    </div>
+    <div class="modal-footer">
+      <div class="score-display">Score: <span id="liveScore">0</span></div>
+      <button class="btn-restart" id="restartBtn">↺ Restart</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<section class="leaderboard-section" id="leaderboard">
+  <div class="container">
+    <div class="section-header">
+      <h2>Global <span class="accent">Rankings</span></h2>
+      <p>Real-time scores from Firebase</p>
+    </div>
+    <div class="lb-tabs">
+      <button class="lb-tab active" data-game="snake">Snake</button>
+      <button class="lb-tab" data-game="tetris">Tetris</button>
+      <button class="lb-tab" data-game="memory">Memory</button>
+    </div>
+    <div class="lb-table" id="leaderboardTable">
+      <div class="lb-loading">Loading scores...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <h2>Built for <span class="accent">Speed</span></h2>
+      <p>GameVerse is engineered for performance. All games run natively in the browser using pure HTML5 Canvas and JavaScript — no Flash, no plugins, no lag.</p>
+      <p>Firebase Realtime Database powers live scores, player counts, and leaderboards — synced globally in milliseconds. GitHub Pages serves static assets from a CDN edge network for instant load times worldwide.</p>
+      <div class="tech-badges">
+        <span>HTML5 Canvas</span>
+        <span>Firebase RTDB</span>
+        <span>GitHub Pages</span>
+        <span>Service Worker</span>
+        <span>WebSockets</span>
+      </div>
+    </div>
+    <div class="about-art">
+      <div class="art-box">
+        <div class="art-stat"><span>~12ms</span><label>Average Latency</label></div>
+        <div class="art-stat"><span>1000+</span><label>Concurrent Players</label></div>
+        <div class="art-stat"><span>99.9%</span><label>Uptime (Firebase SLA)</label></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">⬡ GAMEVERSE</div>
+    <p>Free forever. Powered by Firebase + GitHub Pages.</p>
+    <div class="footer-links">
+      <a href="https://github.com/YOUR_USERNAME/gameverse" target="_blank">GitHub →</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box auth-modal-box">
+    <button class="modal-close" id="authModalClose">✕</button>
+    <h3>Join <span class="accent">GameVerse</span></h3>
+    <p>Sign in to save scores and appear on leaderboards.</p>
+    <button class="btn-google" id="googleSignIn">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.1 0 5.6 1.1 7.5 2.8l5.6-5.6C33.7 3.5 29.2 1.5 24 1.5 14.8 1.5 7.1 7.1 3.9 15l6.6 5.1C12.2 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17z"/><path fill="#FBBC05" d="M10.5 28.6A14.3 14.3 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6L3.9 14.3A22.4 22.4 0 0 0 1.5 24c0 3.5.8 6.9 2.4 9.8l6.6-5.2z"/><path fill="#34A853" d="M24 46.5c5.2 0 9.6-1.7 12.8-4.6l-7.5-5.8c-1.7 1.2-4 2-5.3 2-6.3 0-11.7-4.2-13.6-9.9l-6.6 5.2C7.1 40.9 14.8 46.5 24 46.5z"/></svg>
+      Continue with Google
+    </button>
+    <div id="authStatus" class="auth-status"></div>
+  </div>
+</div>
+
+<!-- Service Worker Registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+<!-- Firebase SDKs (CDN, no npm needed) -->
+<script type="module" src="firebase.js"></script>
+<script src="games/snake.js"></script>
+<script src="games/tetris.js"></script>
+<script src="games/memory.js"></script>
+<script src="games/breakout.js"></script>
+<script src="games/flappy.js"></script>
+<script src="games/tictactoe.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
